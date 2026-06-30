@@ -1,0 +1,18 @@
+---
+- name: 공통 설정 (모든 노드)
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: 마스터 노드 설정
+  hosts: master
+  become: true
+  roles:
+    - master
+
+- name: 워커 노드 설정
+  hosts: workers
+  become: true
+  roles:
+    - worker

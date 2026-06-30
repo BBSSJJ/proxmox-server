@@ -1,0 +1,5 @@
+---
+- name: 클러스터에 join
+  command: "{{ hostvars[groups['master'][0]]['kubeadm_join_command'] }}"
+  args:
+    creates: /etc/kubernetes/kubelet.conf
